@@ -40,7 +40,8 @@ classifiers = [
 # only updates the dev extra below. The twscrape-watch workflow files the issue
 # instead.
 dependencies = [
-  "twscrape==0.20.1",
+  # 0.21.1 + fix #386 (tilde in bundle URLs): X broke the signing-script lookup on 2026-11-30
+  "twscrape @ git+https://github.com/vladkens/twscrape@1a9ef721e246529b9cbec108463ef07d5d986211",
   "fastmcp>=3.4.2,<5",
   "uvicorn>=0.30",
   "websockets>=15",
@@ -82,3 +83,6 @@ line-length = 100
 # CI: 0.16.0 added bugbear/bandit/blind-except lints that flag the intentional
 # broad excepts (tools return markdown instead of raising).
 select = ["E4", "E7", "E9", "F"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
